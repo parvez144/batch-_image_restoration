@@ -29,6 +29,7 @@ class RestorationConfig:
     very_low_res_width: int = 180
     min_valid_aspect: float = 0.62
     max_valid_aspect: float = 1.05
+    min_crop_keep_ratio: float = 0.70
     heavy_edit_fg_ratio: float = 0.0055
     heavy_edit_fg_count: int = 6
     heavy_edit_total_ratio: float = 0.045

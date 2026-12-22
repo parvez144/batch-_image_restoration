@@ -86,6 +86,12 @@ def process_single(src: Path, cfg: RestorationConfig, run_review_dir: Path) -> d
         flags.append("VERY_LOW_RES")
     if crop_info["aspect"] > cfg.max_valid_aspect or crop_info["aspect"] < cfg.min_valid_aspect:
         flags.append(f"ODD_ASPECT_{crop_info['aspect']:.2f}")
+    orig_w, orig_h = crop_info["orig_wh"]
+    crop_w, crop_h = crop_info["crop_wh"]
+    if (crop_w / float(max(1, orig_w))) < cfg.min_crop_keep_ratio or (
+        crop_h / float(max(1, orig_h))
+    ) < cfg.min_crop_keep_ratio:
+        flags.append("TOO_MUCH_CROP")
     # Flag HIGH_SKEW using DETECTED skew (fires even when angle > max_auto_deskew_deg wasn't rotated!)
     if abs(crop_info["detected_skew"]) >= cfg.high_skew_flag_deg:
         flags.append(f"HIGH_SKEW_{crop_info['detected_skew']:+.1f}")

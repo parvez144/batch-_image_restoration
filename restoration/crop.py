@@ -50,7 +50,7 @@ def _trim_outer_white_and_lines(img: np.ndarray) -> tuple[np.ndarray, bool]:
 
     def is_margin_row(row_g: np.ndarray, row_s: np.ndarray) -> bool:
         bright_low_sat = (row_g >= 225) & (row_s <= 28)
-        dark_line = row_g <= 55
+        dark_line = (row_g <= 55) & (row_s <= 40)
         return (
             (bright_low_sat.mean() > 0.85)
             or (dark_line.mean() > 0.70)
@@ -127,7 +127,7 @@ def _trim_dark_frame_edges(img: np.ndarray) -> np.ndarray:
 
     def is_edge_junk(g_line: np.ndarray, s_line: np.ndarray) -> bool:
         bright_low_sat = (g_line >= 228) & (s_line <= 28)
-        dark_line = g_line <= 45
+        dark_line = (g_line <= 45) & (s_line <= 40)
         return (
             bright_low_sat.mean() > 0.82
             or dark_line.mean() > 0.72

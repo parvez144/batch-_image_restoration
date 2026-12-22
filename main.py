@@ -42,15 +42,27 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def _make_unique_review_dir(base_review_dir: Path) -> Path:
+    stamp = time.strftime("%Y%m%d_%H%M%S")
+    candidate = base_review_dir / stamp
+    suffix = 1
+    while candidate.exists():
+        candidate = base_review_dir / f"{stamp}_{suffix}"
+        suffix += 1
+    return candidate
+
+
 def run_batch(cfg: RestorationConfig) -> Path:
+    if not cfg.input_dir.exists() or not cfg.input_dir.is_dir():
+        raise SystemExit(f"Input directory not found: {cfg.input_dir}")
     if cfg.input_dir.resolve() in (cfg.output_dir.resolve(), cfg.review_dir.resolve()):
         raise SystemExit("Input folder must differ from output/review")
 
     cfg.output_dir.mkdir(parents=True, exist_ok=True)
     cfg.review_dir.mkdir(parents=True, exist_ok=True)
 
-    # Per-run timestamped review folder: NEVER deletes existing files in review/ (e.g. notes.xlsx)
-    run_review_dir = cfg.review_dir / time.strftime("%Y%m%d_%H%M%S")
+    # Per-run unique timestamped review folder: NEVER deletes existing files in review/
+    run_review_dir = _make_unique_review_dir(cfg.review_dir)
     report_path = cfg.output_dir / "restoration_report.csv"
 
     exts = set(cfg.extensions)
