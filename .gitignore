@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution
+build/
+dist/
+*.spec
+
+# Virtual Environments
+.venv/
+venv/
+env/
+.env
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# Project Specific
+Photos/
+output/
+review/
+*.jpg
+*.jpeg
+*.png
+*.csv
