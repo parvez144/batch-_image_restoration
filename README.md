@@ -1,6 +1,6 @@
-# Employee Photo Restoration
+# Photo Restoration
 
-Batch restoration pipeline for scanned employee passport photos. Automatically trims scanner margins, deskews tilted scans, removes staple holes and scan defects, corrects haze/exposure/color casts, upscales low-resolution photos, and flags edge cases for manual review.
+Batch restoration pipeline for scanned passport photos. Automatically trims scanner margins, deskews tilted scans, removes staple holes and scan defects, corrects haze/exposure/color casts, upscales low-resolution photos, and flags edge cases for manual review.
 
 ## Features
 
